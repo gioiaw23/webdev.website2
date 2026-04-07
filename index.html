@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Hour Scout</title>
+    <meta
+      name="description"
+      content="Golden Hour Scout blends your location, live weather, and daylight timing into a personalized sunset outing plan."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Single-page API experience</p>
+        <h1>Golden Hour Scout</h1>
+        <p class="hero-copy">
+          Find the best nearby mood for tonight. This planner uses your
+          location, live forecast, and sunset timing to build a small,
+          weather-aware outing idea you can actually use.
+        </p>
+
+        <div class="control-panel" aria-labelledby="controls-heading">
+          <div class="panel-heading">
+            <h2 id="controls-heading">Start with your place</h2>
+            <p>
+              Use your current location or search for a city if you would
+              rather type it manually.
+            </p>
+          </div>
+
+          <div class="control-actions">
+            <button id="locate-btn" class="primary-btn" type="button">
+              Use My Location
+            </button>
+
+            <form id="city-form" class="city-form" novalidate>
+              <label for="city-input" class="sr-only">Search for a city</label>
+              <input
+                id="city-input"
+                name="city"
+                type="text"
+                placeholder="Try Chicago, Austin, Seattle..."
+                autocomplete="off"
+              />
+              <button type="submit" class="ghost-btn">Search City</button>
+            </form>
+          </div>
+
+          <p id="status-message" class="status-message" aria-live="polite">
+            Ready when you are.
+          </p>
+        </div>
+      </header>
+
+      <main class="dashboard" id="dashboard">
+        <section class="spotlight-card" aria-labelledby="spotlight-heading">
+          <div class="spotlight-top">
+            <div>
+              <p class="card-label">Tonight's Scout</p>
+              <h2 id="spotlight-heading">Waiting for a location</h2>
+            </div>
+            <button id="speak-btn" class="icon-btn" type="button">
+              Read It Aloud
+            </button>
+          </div>
+
+          <p id="summary-text" class="summary-text">
+            Your outing summary will appear here after we gather weather and
+            daylight details.
+          </p>
+
+          <div class="recommendation-grid">
+            <article class="mini-card">
+              <h3>Best Move</h3>
+              <p id="best-move">Pick a place to generate your plan.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Golden Window</h3>
+              <p id="golden-window">We will estimate the nicest light.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Pack List</h3>
+              <p id="pack-list">Layers, snacks, and backup ideas show up here.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="data-grid" aria-label="Detailed conditions">
+          <article class="info-card">
+            <p class="card-label">Location</p>
+            <h3 id="location-name">No place selected</h3>
+            <p id="location-coords">Latitude and longitude will appear here.</p>
+          </article>
+
+          <article class="info-card">
+            <p class="card-label">Weather Snapshot</p>
+            <h3 id="temperature-value">--</h3>
+            <p id="weather-description">Forecast details will appear here.</p>
+          </article>
+
+          <article class="info-card">
+            <p class="card-label">Daylight</p>
+            <h3 id="sunset-time">--</h3>
+            <p id="daylight-details">Sunrise, sunset, and daylight length.</p>
+          </article>
+
+          <article class="info-card">
+            <p class="card-label">Mood Score</p>
+            <h3 id="mood-score">--</h3>
+            <p id="mood-explainer">A simple score based on comfort and light.</p>
+          </article>
+        </section>
+
+        <section class="insight-strip" aria-labelledby="insight-heading">
+          <div>
+            <p class="card-label">How it works</p>
+            <h2 id="insight-heading">Four inputs, one useful plan</h2>
+          </div>
+          <ul class="api-list">
+            <li><strong>Browser API:</strong> Geolocation</li>
+            <li><strong>Browser API:</strong> Speech Synthesis</li>
+            <li><strong>Data API:</strong> Open-Meteo forecast + geocoding</li>
+            <li><strong>Data API:</strong> Sunrise-Sunset daylight times</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
